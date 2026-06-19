@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pool</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --pool-size: min(66vmin, 620px);
+      --pool-poly: polygon(
+        50% 0%,
+        63% 1.7%,
+        75% 6.7%,
+        85.4% 14.6%,
+        93.3% 25%,
+        98.3% 37%,
+        100% 50%,
+        98.3% 63%,
+        93.3% 75%,
+        85.4% 85.4%,
+        75% 93.3%,
+        63% 98.3%,
+        50% 100%,
+        37% 98.3%,
+        25% 93.3%,
+        14.6% 85.4%,
+        6.7% 75%,
+        1.7% 63%,
+        0% 50%,
+        1.7% 37%,
+        6.7% 25%,
+        14.6% 14.6%,
+        25% 6.7%,
+        37% 1.7%
+      );
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      overflow: hidden;
+      cursor: none;
+      background:
+        radial-gradient(circle at 72% 22%, rgb(85 34 136 / 0.34), transparent 0 18vmin),
+        radial-gradient(circle at 22% 72%, rgb(0 163 156 / 0.22), transparent 0 24vmin),
+        linear-gradient(180deg, #040716 0%, #08132d 46%, #13091f 100%);
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      font-family: system-ui, sans-serif;
+    }
+
+    .gem-cursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0);
+      transition: opacity 80ms linear;
+      will-change: transform, opacity;
+      image-rendering: pixelated;
+    }
+
+    .gem-cursor::before {
+      position: absolute;
+      inset: 2px;
+      content: "";
+      background:
+        conic-gradient(from 18deg, #4fffc8, #007d5b, #78ffd8, #00b984, #023d35, #33f0b2, #4fffc8);
+      clip-path: polygon(50% 0, 65% 18%, 91% 9%, 82% 35%, 100% 50%, 82% 65%, 91% 91%, 65% 82%, 50% 100%, 35% 82%, 9% 91%, 18% 65%, 0 50%, 18% 35%, 9% 9%, 35% 18%);
+      box-shadow:
+        inset 7px 0 0 rgb(147 255 224 / 0.38),
+        inset -7px -6px 0 rgb(0 85 67 / 0.45),
+        inset 0 8px 0 rgb(255 209 102 / 0.18);
+      filter:
+        drop-shadow(0 0 5px rgb(52 255 190 / 0.95))
+        drop-shadow(0 0 10px rgb(31 231 181 / 0.66));
+      animation: gem-spin 2.8s steps(14) infinite, gem-pulse 680ms steps(2) infinite;
+    }
+
+    .gem-cursor::after {
+      position: absolute;
+      left: -8px;
+      top: -8px;
+      width: 50px;
+      height: 50px;
+      content: "";
+      background:
+        conic-gradient(from 0deg, transparent 0 5%, rgb(255 209 102 / 0.95) 6% 8%, transparent 9% 18%, rgb(56 255 196 / 0.9) 19% 21%, transparent 22% 34%, rgb(179 255 230 / 0.78) 35% 37%, transparent 38% 100%);
+      clip-path: polygon(50% 0, 56% 39%, 93% 25%, 61% 51%, 100% 50%, 61% 56%, 93% 75%, 56% 61%, 50% 100%, 44% 61%, 7% 75%, 39% 56%, 0 50%, 39% 51%, 7% 25%, 44% 39%);
+      animation: gem-burst 520ms steps(4) infinite;
+      mix-blend-mode: screen;
+    }
+
+    @keyframes gem-spin {
+      to {
+        rotate: 1turn;
+      }
+    }
+
+    @keyframes gem-pulse {
+      50% {
+        scale: 1.12;
+        filter:
+          drop-shadow(0 0 9px rgb(52 255 190 / 1))
+          drop-shadow(0 0 22px rgb(255 209 102 / 0.8));
+      }
+    }
+
+    @keyframes gem-burst {
+      0% {
+        scale: 0.72;
+        opacity: 0.35;
+        rotate: 0deg;
+      }
+
+      50% {
+        scale: 1.08;
+        opacity: 0.95;
+      }
+
+      100% {
+        scale: 1.28;
+        opacity: 0.18;
+        rotate: 45deg;
+      }
+    }
+
+    body::before,
+    body::after {
+      position: fixed;
+      inset: -8% -4%;
+      content: "";
+      pointer-events: none;
+      transform-origin: 50% 50%;
+      will-change: transform, background-position;
+    }
+
+    body::before {
+      opacity: 0.86;
+      background:
+        radial-gradient(circle at 12% 18%, #63ffd5 0 1px, transparent 2px),
+        radial-gradient(circle at 38% 34%, #c18bff 0 1px, transparent 2px),
+        radial-gradient(circle at 68% 16%, #ffd166 0 1px, transparent 2px),
+        radial-gradient(circle at 84% 72%, #36d7ff 0 1px, transparent 2px),
+        radial-gradient(circle at 28% 78%, #79ffb8 0 1px, transparent 2px);
+      background-size: 96px 96px, 132px 132px, 178px 178px, 122px 122px, 154px 154px;
+      image-rendering: pixelated;
+      animation: cosmos-drift 28s linear infinite;
+    }
+
+    body::after {
+      opacity: 0.72;
+      background:
+        radial-gradient(circle at 18% 26%, #c789ff 0 9px, #6f39b6 10px 16px, transparent 17px),
+        radial-gradient(circle at 72% 32%, #ffd166 0 7px, #c77c2e 8px 13px, transparent 14px),
+        radial-gradient(circle at 48% 84%, #1be6cf 0 5px, #087d95 6px 10px, transparent 11px),
+        radial-gradient(circle at 88% 66%, rgb(127 76 255 / 0.2) 0 28px, transparent 30px);
+      background-size: 540px 540px, 680px 680px, 460px 460px, 720px 720px;
+      image-rendering: pixelated;
+      animation: planets-orbit 46s linear infinite;
+    }
+
+    .shooting-stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .shooting-stars span {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      opacity: 0;
+      background: #ffd166;
+      box-shadow:
+        -10px 5px 0 rgb(90 255 218 / 0.72),
+        -20px 10px 0 rgb(90 255 218 / 0.46),
+        -30px 15px 0 rgb(199 137 255 / 0.28);
+      clip-path: polygon(50% 0, 62% 34%, 100% 50%, 62% 66%, 50% 100%, 38% 66%, 0 50%, 38% 34%);
+      image-rendering: pixelated;
+      transform: translate3d(0, 0, 0);
+      animation: shooting-star 7.8s steps(18) infinite;
+    }
+
+    .shooting-stars span:nth-child(1) {
+      left: 78%;
+      top: 12%;
+      animation-delay: 0.8s;
+    }
+
+    .shooting-stars span:nth-child(2) {
+      display: none;
+    }
+
+    .shooting-stars span:nth-child(3) {
+      display: none;
+    }
+
+    @keyframes shooting-star {
+      0%, 76% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+      }
+
+      79% {
+        opacity: 1;
+      }
+
+      88% {
+        opacity: 0.82;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate3d(-72vw, 34vh, 0);
+      }
+    }
+
+    @keyframes cosmos-drift {
+      from {
+        transform: translate3d(0, 0, 0);
+        background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+      }
+
+      to {
+        transform: translate3d(-2.5%, 1.5%, 0);
+        background-position: 220px 120px, -180px 260px, 160px -200px, -260px -140px, 300px 180px;
+      }
+    }
+
+    @keyframes planets-orbit {
+      from {
+        transform: translate3d(-2%, 1%, 0) scale(1);
+        background-position: 0 0, 0 0, 0 0, 0 0;
+      }
+
+      to {
+        transform: translate3d(3%, -2%, 0) scale(1.03);
+        background-position: 560px -240px, -420px 310px, 260px 360px, 180px -160px;
+      }
+    }
+
+    .pool {
+      position: relative;
+      width: var(--pool-size);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      isolation: isolate;
+      filter:
+        drop-shadow(0 28px 34px rgb(0 0 0 / 0.32))
+        drop-shadow(0 0 20px rgb(32 218 221 / 0.16));
+      z-index: 1;
+    }
+
+    .pool::before {
+      position: absolute;
+      inset: -0.35%;
+      content: "";
+      border-radius: inherit;
+      clip-path: var(--pool-poly);
+      background:
+        radial-gradient(circle at 43% 34%, rgb(92 255 221 / 0.22), transparent 0 39%),
+        conic-gradient(from 16deg, rgb(30 215 219 / 0.28), rgb(255 209 102 / 0.22), rgb(55 116 164 / 0.24), rgb(156 105 255 / 0.18), rgb(30 215 219 / 0.22));
+      box-shadow:
+        inset 0 0 0 0.6px rgb(47 226 213 / 0.28),
+        inset 0 -8px 14px rgb(16 100 128 / 0.07);
+      z-index: -2;
+    }
+
+    .pool::after {
+      position: absolute;
+      inset: 0.9%;
+      content: "";
+      border-radius: inherit;
+      clip-path: var(--pool-poly);
+      background:
+        radial-gradient(circle at 50% 46%, transparent 0 74%, rgb(13 88 116 / 0.075) 86%, rgb(47 226 213 / 0.1) 94%, transparent 100%),
+        linear-gradient(134deg, rgb(86 255 218 / 0.12), transparent 25% 78%, rgb(255 209 102 / 0.09));
+      box-shadow:
+        inset 0 0 9px rgb(47 226 213 / 0.18),
+        inset 0 -16px 28px rgb(0 87 138 / 0.07);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      clip-path: var(--pool-poly);
+      cursor: none;
+      background: #74d7ec;
+      image-rendering: pixelated;
+      box-shadow:
+        inset 0 8px 18px rgb(47 226 213 / 0.18),
+        inset 0 -16px 32px rgb(9 91 143 / 0.11);
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --pool-size: min(74vmin, 460px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shooting-stars" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="gem-cursor" aria-hidden="true"></div>
+  <main class="pool" aria-label="揺れる丸い水面">
+    <canvas id="water"></canvas>
+  </main>
+
+  <script>
+    const canvas = document.querySelector("#water");
+    const ctx = canvas.getContext("2d", { alpha: false });
+    const pool = document.querySelector(".pool");
+    const gemCursor = document.querySelector(".gem-cursor");
+    const ripples = [];
+    const splashes = [];
+    const glints = [];
+    const tears = [];
+    const pointer = { x: 0, y: 0, inside: false, lastSplash: 0 };
+    const hathorSprite = document.createElement("canvas");
+    const hathorSpriteCtx = hathorSprite.getContext("2d");
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let radius = 0;
+    let centerX = 0;
+    let centerY = 0;
+    let nextGlint = 0;
+    let hathorLaughUntil = 0;
+    let hathorCryUntil = 0;
+    let hathorAngryUntil = 0;
+    let hathorClickCount = 0;
+
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+    const distanceToCenter = (x, y) => Math.hypot(x - centerX, y - centerY);
+    const polygonSides = 24;
+
+    function polygonPoint(angle, scale = 1, wobble = 0) {
+      const wave = Math.sin(angle * 3 + wobble) * 0.018 + Math.cos(angle * 5 - wobble * 0.7) * 0.012;
+      return {
+        x: centerX + Math.cos(angle) * radius * (scale + wave),
+        y: centerY + Math.sin(angle) * radius * (scale + wave)
+      };
+    }
+
+    function drawPolygon(points, fill, stroke, lineWidth = 1) {
+      ctx.beginPath();
+      points.forEach((point, index) => {
+        if (index === 0) ctx.moveTo(point.x, point.y);
+        else ctx.lineTo(point.x, point.y);
+      });
+      ctx.closePath();
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+      }
+    }
+
+    function drawRegularPolygon(x, y, size, sides, rotation, fill, stroke, lineWidth = 1) {
+      const points = [];
+      for (let i = 0; i < sides; i += 1) {
+        const angle = rotation + (i / sides) * Math.PI * 2;
+        points.push({
+          x: x + Math.cos(angle) * size,
+          y: y + Math.sin(angle) * size
+        });
+      }
+      drawPolygon(points, fill, stroke, lineWidth);
+    }
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(1, Math.floor(rect.width));
+      height = Math.max(1, Math.floor(rect.height));
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      centerX = width / 2;
+      centerY = height / 2;
+      radius = Math.min(width, height) / 2;
+    }
+
+    function drawPixelRect(target, x, y, w, h, color) {
+      target.fillStyle = color;
+      target.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+    }
+
+    function drawSpritePolygon(target, points, fill) {
+      target.beginPath();
+      points.forEach((point, index) => {
+        if (index === 0) target.moveTo(point[0], point[1]);
+        else target.lineTo(point[0], point[1]);
+      });
+      target.closePath();
+      target.fillStyle = fill;
+      target.fill();
+    }
+
+    function buildHathorSprite() {
+      hathorSprite.width = 176;
+      hathorSprite.height = 104;
+      hathorSpriteCtx.clearRect(0, 0, hathorSprite.width, hathorSprite.height);
+      hathorSpriteCtx.imageSmoothingEnabled = false;
+
+      const c = hathorSpriteCtx;
+      const outline = "rgb(11 18 38 / 0.82)";
+      const skin = "#d6b35a";
+      const skinLight = "#f1d984";
+      const skinDark = "#9a7b36";
+      const hair = "rgb(18 13 44 / 0.86)";
+      const hairLight = "rgb(102 68 190 / 0.74)";
+      const cloth = "#d85cb6";
+      const gold = "#ffd166";
+      const goldDark = "#9c6a25";
+      const horn = "#72e4d4";
+      const hornShadow = "#247f8d";
+      const teal = "#28d7c8";
+      const shadow = "rgb(4 12 32 / 0.28)";
+
+      drawSpritePolygon(c, [[18,78], [44,70], [86,73], [142,72], [160,78], [138,85], [76,86], [28,84]], shadow);
+
+      drawSpritePolygon(c, [[48,18], [70,10], [91,14], [103,31], [96,52], [75,61], [55,54], [45,36]], outline);
+      drawSpritePolygon(c, [[52,21], [71,14], [88,18], [98,32], [91,48], [75,56], [59,51], [50,36]], hair);
+      drawSpritePolygon(c, [[58,22], [76,15], [88,19], [69,26]], hairLight);
+      drawSpritePolygon(c, [[49,36], [30,52], [17,70], [43,62], [61,50]], hair);
+      drawSpritePolygon(c, [[91,44], [121,42], [150,56], [116,57], [79,54]], hair);
+
+      drawSpritePolygon(c, [[65,27], [84,29], [86,42], [78,52], [65,49], [59,36]], skin);
+      drawPixelRect(c, 66, 36, 4, 3, "#071a31");
+      drawPixelRect(c, 79, 36, 4, 3, "#071a31");
+      drawPixelRect(c, 72, 44, 9, 2, "#7c2844");
+      drawPixelRect(c, 75, 31, 4, 6, skinLight);
+      drawPixelRect(c, 63, 40, 4, 3, "#d98a78");
+
+      drawSpritePolygon(c, [[63,25], [45,15], [40,28], [54,33]], horn);
+      drawSpritePolygon(c, [[82,25], [107,10], [111,24], [92,33]], horn);
+      drawSpritePolygon(c, [[45,15], [40,28], [51,26]], hornShadow);
+      drawSpritePolygon(c, [[107,10], [111,24], [96,26]], hornShadow);
+      drawSpritePolygon(c, [[70,7], [81,7], [88,15], [82,24], [70,25], [63,16]], gold);
+      drawSpritePolygon(c, [[73,10], [80,10], [84,16], [80,21], [72,21], [68,16]], goldDark);
+
+      drawSpritePolygon(c, [[55,55], [83,51], [105,66], [90,83], [50,78], [34,63]], outline);
+      drawSpritePolygon(c, [[60,55], [82,53], [99,67], [86,79], [54,74], [41,63]], skin);
+      drawSpritePolygon(c, [[62,56], [82,55], [91,69], [75,78], [52,70]], cloth);
+      drawSpritePolygon(c, [[58,61], [72,57], [70,67], [58,68]], gold);
+      drawSpritePolygon(c, [[77,57], [90,61], [84,69], [74,66]], gold);
+      drawPixelRect(c, 65, 70, 24, 4, teal);
+      drawPixelRect(c, 71, 75, 12, 3, gold);
+
+      drawSpritePolygon(c, [[45,62], [27,72], [16,87], [23,90], [39,77], [57,69]], outline);
+      drawSpritePolygon(c, [[47,63], [30,73], [21,84], [25,86], [41,75], [56,69]], skinLight);
+      drawPixelRect(c, 15, 84, 11, 5, teal);
+
+      drawSpritePolygon(c, [[92,68], [116,53], [145,54], [163,65], [158,72], [141,63], [119,65], [101,78]], outline);
+      drawSpritePolygon(c, [[94,68], [118,56], [143,57], [157,65], [153,68], [140,62], [120,64], [103,75]], skinLight);
+      drawPixelRect(c, 153, 66, 14, 5, teal);
+
+      drawSpritePolygon(c, [[55,75], [40,92], [28,96], [27,89], [40,80], [57,71]], outline);
+      drawSpritePolygon(c, [[57,74], [43,89], [31,93], [31,90], [42,80], [59,72]], skinDark);
+      drawSpritePolygon(c, [[83,76], [98,94], [113,99], [115,92], [101,84], [87,72]], outline);
+      drawSpritePolygon(c, [[84,75], [98,90], [111,95], [111,92], [100,84], [89,72]], skinDark);
+
+      drawSpritePolygon(c, [[84,49], [105,38], [134,36], [148,43], [125,51], [94,59]], hair);
+      drawSpritePolygon(c, [[56,48], [35,50], [21,60], [45,62], [68,55]], hair);
+      drawSpritePolygon(c, [[36,61], [15,74], [31,75], [52,65]], hairLight);
+      drawSpritePolygon(c, [[108,51], [142,63], [161,76], [130,70], [96,60]], hairLight);
+
+      for (let i = 0; i < 28; i += 1) {
+        const x = 16 + (i * 41) % 144;
+        const y = 18 + (i * 23) % 70;
+        drawPixelRect(c, x, y, 2, 2, i % 3 === 0 ? "rgb(255 209 102 / 0.62)" : "rgb(40 215 200 / 0.48)");
+      }
+    }
+
+    function addRipple(x, y, strength = 1) {
+      ripples.push({
+        x,
+        y,
+        age: 0,
+        life: 1.55 + Math.random() * 0.5,
+        radius: 8 + Math.random() * 10,
+        speed: 80 + Math.random() * 42,
+        strength
+      });
+      if (ripples.length > 28) ripples.shift();
+    }
+
+    function addSplash(x, y, now) {
+      const count = 9 + Math.floor(Math.random() * 8);
+      const angleBase = Math.atan2(y - centerY, x - centerX);
+      for (let i = 0; i < count; i += 1) {
+        const spread = (Math.random() - 0.5) * Math.PI * 1.25;
+        const speed = 90 + Math.random() * 210;
+        const angle = angleBase + Math.PI + spread;
+        splashes.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 40 - Math.random() * 70,
+          size: 1.7 + Math.random() * 3.7,
+          age: 0,
+          life: 0.45 + Math.random() * 0.45,
+          star: Math.random() > 0.45,
+          twinkle: Math.random() * Math.PI * 2
+        });
+      }
+      pointer.lastSplash = now;
+    }
+
+    function hathorFacePoint(time) {
+      const swim = Math.sin(time * 0.00075);
+      const bob = Math.sin(time * 0.00125) * radius * 0.018;
+      const drawWidth = radius * 1.42;
+      const drawHeight = drawWidth * (hathorSprite.height / hathorSprite.width);
+      const x = centerX - drawWidth * 0.5 + swim * radius * 0.055;
+      const y = centerY - drawHeight * 0.52 + radius * 0.02 + bob;
+      const sx = drawWidth / hathorSprite.width;
+      const sy = drawHeight / hathorSprite.height;
+
+      return {
+        leftEye: { x: x + 68 * sx, y: y + 39 * sy },
+        rightEye: { x: x + 81 * sx, y: y + 39 * sy }
+      };
+    }
+
+    function addTearBurst(now) {
+      const face = hathorFacePoint(now);
+      [face.leftEye, face.rightEye].forEach((eye, side) => {
+        for (let i = 0; i < 9; i += 1) {
+          tears.push({
+            x: eye.x + (Math.random() - 0.5) * radius * 0.025,
+            y: eye.y + Math.random() * radius * 0.018,
+            vx: (side === 0 ? -1 : 1) * (8 + Math.random() * 18) + (Math.random() - 0.5) * 14,
+            vy: 20 + Math.random() * 42,
+            size: 2 + Math.random() * 3.2,
+            age: 0,
+            life: 1.3 + Math.random() * 0.7,
+            twinkle: Math.random() * Math.PI * 2
+          });
+        }
+      });
+      if (tears.length > 90) tears.splice(0, tears.length - 90);
+    }
+
+    function addGlint(now) {
+      const angle = Math.random() * Math.PI * 2;
+      const length = Math.sqrt(Math.random()) * radius * 0.62;
+      glints.push({
+        x: centerX + Math.cos(angle) * length,
+        y: centerY + Math.sin(angle) * length,
+        angle: -0.72 + Math.random() * 0.2,
+        age: 0,
+        life: 0.55 + Math.random() * 0.32,
+        size: 4 + Math.random() * 8
+      });
+      nextGlint = now + 680 + Math.random() * 1600;
+    }
+
+    function drawBaseWater(time) {
+      const gradient = ctx.createRadialGradient(
+        centerX - radius * 0.18,
+        centerY - radius * 0.28,
+        radius * 0.05,
+        centerX,
+        centerY,
+        radius
+      );
+      gradient.addColorStop(0, "#5ee7dd");
+      gradient.addColorStop(0.24, "#28bccc");
+      gradient.addColorStop(0.58, "#1679b3");
+      gradient.addColorStop(1, "#082d6b");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, width, height);
+
+      const depth = ctx.createRadialGradient(
+        centerX + radius * 0.18,
+        centerY + radius * 0.22,
+        radius * 0.1,
+        centerX,
+        centerY,
+        radius
+      );
+      depth.addColorStop(0, "rgb(47 226 213 / 0)");
+      depth.addColorStop(0.58, "rgb(8 128 171 / 0.06)");
+      depth.addColorStop(1, "rgb(0 19 65 / 0.38)");
+      ctx.fillStyle = depth;
+      ctx.fillRect(0, 0, width, height);
+
+      drawHathorGoddess(time);
+      drawWaterFacets(time);
+      drawCaustics(time);
+      drawRotatingSphereBands(time);
+      drawSerpent(time);
+      drawPolygonSheen(time);
+    }
+
+    function drawSerpent(time) {
+      const t = time * 0.001;
+      const orbit = radius * 0.34;
+      const baseX = centerX + Math.cos(t * 0.45) * orbit * 0.5 + radius * 0.14;
+      const baseY = centerY + Math.sin(t * 0.37) * orbit * 0.3 + radius * 0.17;
+      const scale = radius / 190;
+      const points = [];
+
+      for (let i = 0; i < 12; i += 1) {
+        const u = i / 11;
+        points.push({
+          x: baseX - radius * 0.22 + u * radius * 0.44,
+          y: baseY + Math.sin(u * Math.PI * 2.4 + t * 2.1) * radius * 0.035
+        });
+      }
+
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      ctx.globalAlpha = 0.9;
+
+      for (let i = 0; i < points.length - 1; i += 1) {
+        const p1 = points[i];
+        const p2 = points[i + 1];
+        const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+        const size = (5.5 - Math.abs(i - 5.5) * 0.28) * scale;
+        ctx.save();
+        ctx.translate(p1.x, p1.y);
+        ctx.rotate(angle);
+        drawRegularPolygon(
+          0,
+          0,
+          Math.max(3, size),
+          6,
+          Math.PI * 0.16,
+          i % 2 === 0 ? "rgb(46 226 173 / 0.76)" : "rgb(25 147 126 / 0.72)",
+          "rgb(255 209 102 / 0.18)",
+          0.6
+        );
+        ctx.restore();
+      }
+
+      const head = points[points.length - 1];
+      const neck = points[points.length - 2];
+      const headAngle = Math.atan2(head.y - neck.y, head.x - neck.x);
+      ctx.save();
+      ctx.translate(head.x, head.y);
+      ctx.rotate(headAngle);
+      drawPolygon(
+        [
+          { x: -5 * scale, y: -6 * scale },
+          { x: 9 * scale, y: 0 },
+          { x: -5 * scale, y: 6 * scale },
+          { x: -9 * scale, y: 0 }
+        ],
+        "rgb(58 241 180 / 0.86)",
+        "rgb(255 209 102 / 0.3)",
+        0.7
+      );
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#ff2d55";
+      ctx.fillRect(Math.round(1 * scale), Math.round(-5 * scale), Math.max(3, Math.round(3 * scale)), Math.max(3, Math.round(3 * scale)));
+      ctx.fillRect(Math.round(1 * scale), Math.round(2 * scale), Math.max(3, Math.round(3 * scale)), Math.max(3, Math.round(3 * scale)));
+      ctx.fillStyle = "rgb(255 209 102 / 0.58)";
+      ctx.fillRect(Math.round(4 * scale), Math.round(-4 * scale), Math.max(1, Math.round(1.4 * scale)), Math.max(1, Math.round(1.4 * scale)));
+      ctx.fillRect(Math.round(4 * scale), Math.round(3 * scale), Math.max(1, Math.round(1.4 * scale)), Math.max(1, Math.round(1.4 * scale)));
+      ctx.restore();
+
+      ctx.restore();
+    }
+
+    function drawHathorGoddess(time) {
+      const swim = Math.sin(time * 0.00075);
+      const bob = Math.sin(time * 0.00125) * radius * 0.018;
+      const drawWidth = radius * 1.42;
+      const drawHeight = drawWidth * (hathorSprite.height / hathorSprite.width);
+      const x = centerX - drawWidth * 0.5 + swim * radius * 0.055;
+      const y = centerY - drawHeight * 0.52 + radius * 0.02 + bob;
+
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      ctx.globalAlpha = 0.52;
+      ctx.globalCompositeOperation = "source-over";
+      ctx.translate(centerX, centerY);
+      ctx.rotate(Math.sin(time * 0.00052) * 0.035);
+      ctx.translate(-centerX, -centerY);
+      ctx.drawImage(hathorSprite, Math.round(x), Math.round(y), Math.round(drawWidth), Math.round(drawHeight));
+      if (time < hathorAngryUntil) {
+        drawHathorAngryForm(x, y, drawWidth, drawHeight, time);
+      }
+      if (time < hathorLaughUntil) {
+        drawHathorLaugh(x, y, drawWidth, drawHeight, time);
+      }
+      if (time < hathorCryUntil) {
+        drawHathorCryingFace(x, y, drawWidth, drawHeight, time);
+      }
+
+      ctx.globalAlpha = 0.48;
+      ctx.globalCompositeOperation = "source-atop";
+      drawPolygon(
+        [
+          { x: x + drawWidth * 0.06, y: y + drawHeight * 0.2 },
+          { x: x + drawWidth * 0.72, y: y + drawHeight * 0.08 },
+          { x: x + drawWidth * 0.92, y: y + drawHeight * 0.55 },
+          { x: x + drawWidth * 0.38, y: y + drawHeight * 0.9 },
+          { x: x + drawWidth * 0.12, y: y + drawHeight * 0.66 }
+        ],
+        "rgb(37 215 200 / 0.68)",
+        null,
+        0.8
+      );
+      ctx.restore();
+    }
+
+    function drawHathorAngryForm(x, y, drawWidth, drawHeight, time) {
+      const sx = drawWidth / hathorSprite.width;
+      const sy = drawHeight / hathorSprite.height;
+      const pulse = Math.sin(time * 0.015) > 0 ? 1 : 0;
+
+      function p(px, py) {
+        return { x: x + px * sx, y: y + py * sy };
+      }
+
+      ctx.save();
+      ctx.globalAlpha = 0.72;
+      ctx.globalCompositeOperation = "screen";
+      drawPolygon(
+        [p(48, 58), p(64, 50), p(83, 51), p(100, 61), p(92, 68), p(72, 62), p(56, 68)],
+        "rgb(255 111 174 / 0.28)",
+        "rgb(255 209 102 / 0.28)",
+        Math.max(1, sx)
+      );
+      drawPolygon(
+        [p(58, 57), p(80, 54), p(94, 69), p(82, 88), p(58, 78), p(48, 66)],
+        "rgb(255 88 174 / 0.42)",
+        "rgb(255 209 102 / 0.34)",
+        Math.max(1, sx * 1.1)
+      );
+      drawPolygon(
+        [p(66, 56), p(82, 56), p(87, 68), p(76, 78), p(64, 69)],
+        "rgb(255 209 102 / 0.32)",
+        null
+      );
+      drawPolygon(
+        [p(52, 78), p(68, 82), p(78, 90), p(61, 92)],
+        "rgb(215 92 255 / 0.28)",
+        null
+      );
+      drawPolygon(
+        [p(82, 78), p(101, 84), p(115, 94), p(94, 91)],
+        "rgb(215 92 255 / 0.28)",
+        null
+      );
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#071a31";
+      ctx.fillRect(Math.round(x + 64 * sx), Math.round(y + (34 + pulse) * sy), Math.max(1, Math.round(9 * sx)), Math.max(1, Math.round(2 * sy)));
+      ctx.fillRect(Math.round(x + 78 * sx), Math.round(y + (34 + pulse) * sy), Math.max(1, Math.round(9 * sx)), Math.max(1, Math.round(2 * sy)));
+      ctx.fillStyle = "#9f1f49";
+      ctx.fillRect(Math.round(x + 72 * sx), Math.round(y + 44 * sy), Math.max(1, Math.round(12 * sx)), Math.max(1, Math.round(2 * sy)));
+      ctx.restore();
+    }
+
+    function drawHathorLaugh(x, y, drawWidth, drawHeight, time) {
+      const sx = drawWidth / hathorSprite.width;
+      const sy = drawHeight / hathorSprite.height;
+      const pulse = Math.sin(time * 0.018) > 0 ? 1 : 0;
+
+      function pixel(px, py, pw, ph, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(
+          Math.round(x + px * sx),
+          Math.round(y + py * sy),
+          Math.max(1, Math.round(pw * sx)),
+          Math.max(1, Math.round(ph * sy))
+        );
+      }
+
+      pixel(65, 35, 7, 2, "#071a31");
+      pixel(79, 35, 7, 2, "#071a31");
+      pixel(70, 43, 15, 2 + pulse, "#6f2348");
+      pixel(72, 45, 11, 2, "#f6d2c0");
+      pixel(60, 41, 4, 3, "rgb(255 111 174 / 0.7)");
+      pixel(87, 41, 4, 3, "rgb(255 111 174 / 0.7)");
+      pixel(68, 27, 18, 2, "rgb(255 209 102 / 0.75)");
+    }
+
+    function drawHathorCryingFace(x, y, drawWidth, drawHeight, time) {
+      const sx = drawWidth / hathorSprite.width;
+      const sy = drawHeight / hathorSprite.height;
+      const pulse = Math.sin(time * 0.02) > 0 ? 1 : 0;
+
+      function pixel(px, py, pw, ph, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(
+          Math.round(x + px * sx),
+          Math.round(y + py * sy),
+          Math.max(1, Math.round(pw * sx)),
+          Math.max(1, Math.round(ph * sy))
+        );
+      }
+
+      pixel(66, 36, 5, 3, "#071a31");
+      pixel(79, 36, 5, 3, "#071a31");
+      pixel(68, 40, 3, 8 + pulse, "rgb(90 255 218 / 0.82)");
+      pixel(82, 40, 3, 8 + pulse, "rgb(90 255 218 / 0.82)");
+      pixel(72, 44, 11, 2, "#52213f");
+      pixel(70, 48, 15, 2, "rgb(255 209 102 / 0.24)");
+    }
+
+    function drawTears(dt, time) {
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      for (let i = tears.length - 1; i >= 0; i -= 1) {
+        const tear = tears[i];
+        tear.age += dt;
+        if (tear.age >= tear.life) {
+          tears.splice(i, 1);
+          continue;
+        }
+
+        tear.vy += 12 * dt;
+        tear.x += tear.vx * dt;
+        tear.y += tear.vy * dt;
+
+        const fade = 1 - tear.age / tear.life;
+        const sparkle = 0.45 + Math.sin(time * 0.018 + tear.twinkle) * 0.35;
+        drawRegularPolygon(
+          tear.x,
+          tear.y,
+          tear.size * (0.75 + sparkle),
+          4,
+          time * 0.004 + tear.twinkle,
+          `rgb(90 255 218 / ${0.5 * fade + sparkle * 0.25})`,
+          `rgb(255 209 102 / ${0.55 * fade})`,
+          0.7
+        );
+      }
+      ctx.restore();
+    }
+
+    function drawWaterFacets(time) {
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      const spin = time * 0.00016;
+      for (let ring = 0; ring < 5; ring += 1) {
+        const innerScale = ring / 5;
+        const outerScale = (ring + 1) / 5;
+        const segments = 8 + ring * 4;
+        for (let i = 0; i < segments; i += 1) {
+          const start = (i / segments) * Math.PI * 2 + spin * (ring % 2 === 0 ? 1 : -0.72);
+          const end = ((i + 1) / segments) * Math.PI * 2 + spin * (ring % 2 === 0 ? 1 : -0.72);
+          const mid = (start + end) / 2;
+          const shift = Math.sin(time * 0.00042 + i * 1.7 + ring) * 0.028;
+          const inset = 0.035 * Math.sin(time * 0.00032 + i + ring * 2.1);
+          const p1 = polygonPoint(start + shift, innerScale + inset, time * 0.001 + ring);
+          const p2 = polygonPoint(end + shift, innerScale - inset * 0.35, time * 0.0014 + i);
+          const p3 = polygonPoint(end + shift, outerScale + inset * 0.42, time * 0.0012 + ring);
+          const p4 = polygonPoint(start + shift, outerScale - inset * 0.2, time * 0.0016 + i);
+          const bright = Math.sin(mid * 2.4 + time * 0.0009 + ring) * 0.5 + 0.5;
+          const fill = bright > 0.55
+            ? `rgb(47 226 213 / ${0.02 + bright * 0.05})`
+            : `rgb(70 68 188 / ${0.014 + (1 - bright) * 0.03})`;
+          const stroke = `rgb(255 209 102 / ${0.008 + bright * 0.018})`;
+          drawPolygon([p1, p2, p3, p4], fill, stroke, 0.55);
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawPolygonSheen(time) {
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      const spin = time * 0.00028;
+      for (let i = 0; i < 18; i += 1) {
+        const phase = time * 0.0006 + i * 1.9;
+        const orbit = Math.sqrt((i + 1) / 19) * radius * 0.68;
+        const x = centerX + Math.cos(i * 2.17 + phase * 0.35 + spin) * orbit;
+        const y = centerY + Math.sin(i * 2.17 - phase * 0.22 + spin) * orbit * 0.72;
+        const size = radius * (0.025 + (i % 4) * 0.006);
+        const alpha = 0.04 + (Math.sin(phase * 2.2) * 0.5 + 0.5) * 0.11;
+        drawRegularPolygon(
+          x,
+          y,
+          size,
+          i % 2 === 0 ? 3 : 4,
+          phase,
+          `rgb(47 226 213 / ${alpha})`,
+          `rgb(255 209 102 / ${alpha * 0.55})`,
+          0.7
+        );
+      }
+      ctx.restore();
+    }
+
+    function drawRotatingSphereBands(time) {
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      const spin = time * 0.00022;
+
+      for (let band = 0; band < 4; band += 1) {
+        const angle = spin + band * Math.PI * 0.5;
+        const widthScale = 0.035 + band * 0.003;
+        const lengthScale = 0.72 - band * 0.055;
+        const offset = Math.sin(spin * 2 + band) * radius * 0.055;
+        const dx = Math.cos(angle);
+        const dy = Math.sin(angle);
+        const nx = -dy;
+        const ny = dx;
+        const points = [];
+
+        for (let i = -5; i <= 5; i += 1) {
+          const t = i / 5;
+          const curve = Math.sin(t * Math.PI) * offset;
+          points.push({
+            x: centerX + dx * t * radius * lengthScale + nx * (curve + radius * widthScale),
+            y: centerY + dy * t * radius * lengthScale * 0.78 + ny * (curve + radius * widthScale)
+          });
+        }
+        for (let i = 5; i >= -5; i -= 1) {
+          const t = i / 5;
+          const curve = Math.sin(t * Math.PI) * offset;
+          points.push({
+            x: centerX + dx * t * radius * lengthScale + nx * (curve - radius * widthScale),
+            y: centerY + dy * t * radius * lengthScale * 0.78 + ny * (curve - radius * widthScale)
+          });
+        }
+
+        drawPolygon(
+          points,
+          band % 2 === 0 ? "rgb(47 226 213 / 0.045)" : "rgb(255 209 102 / 0.034)",
+          null
+        );
+      }
+      ctx.restore();
+    }
+
+    function drawCaustics(time) {
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      const spin = time * -0.0002;
+      for (let i = 0; i < 28; i += 1) {
+        const phase = time * 0.00052 + i * 2.07;
+        const orbit = Math.sqrt((i + 0.5) / 28) * radius * 0.72;
+        const baseX = centerX + Math.cos(i * 2.399 + phase * 0.26 + spin) * orbit;
+        const baseY = centerY + Math.sin(i * 2.399 - phase * 0.18 + spin) * orbit * 0.74;
+        const sides = 3 + (i % 4);
+        const cell = radius * (0.045 + (i % 5) * 0.006);
+        const alpha = 0.055 + Math.sin(phase * 1.7) * 0.024;
+        drawRegularPolygon(
+          baseX,
+          baseY,
+          cell,
+          sides,
+          phase,
+          `rgb(47 226 213 / ${alpha * 0.24})`,
+          `rgb(255 209 102 / ${alpha * 0.7})`,
+          0.9
+        );
+      }
+      ctx.restore();
+    }
+
+    function drawRipples(dt) {
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      ctx.lineCap = "round";
+      for (let i = ripples.length - 1; i >= 0; i -= 1) {
+        const ripple = ripples[i];
+        ripple.age += dt;
+        const progress = ripple.age / ripple.life;
+        if (progress >= 1) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        const r = ripple.radius + ripple.speed * ripple.age;
+        const alpha = (1 - progress) * 0.42 * ripple.strength;
+        drawRegularPolygon(
+          ripple.x,
+          ripple.y,
+          r,
+          10,
+          ripple.age * 0.8,
+          null,
+          `rgb(47 226 213 / ${alpha})`,
+          1.6 + (1 - progress) * 2.8
+        );
+        drawRegularPolygon(
+          ripple.x,
+          ripple.y,
+          r * 0.72,
+          8,
+          -ripple.age * 0.65,
+          null,
+          `rgb(2 130 176 / ${alpha * 0.36})`,
+          1
+        );
+      }
+      ctx.restore();
+    }
+
+    function drawGlints(dt, now) {
+      if (now > nextGlint) addGlint(now);
+
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      for (let i = glints.length - 1; i >= 0; i -= 1) {
+        const glint = glints[i];
+        glint.age += dt;
+        const progress = glint.age / glint.life;
+        if (progress >= 1) {
+          glints.splice(i, 1);
+          continue;
+        }
+        const alpha = Math.sin(progress * Math.PI) * 0.7;
+        ctx.translate(glint.x, glint.y);
+        ctx.rotate(glint.angle);
+        drawRegularPolygon(
+          0,
+          0,
+          glint.size,
+          4,
+          Math.PI * 0.25,
+          `rgb(47 226 213 / ${alpha * 0.38})`,
+          `rgb(255 209 102 / ${alpha * 0.42})`,
+          0.6
+        );
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      ctx.restore();
+    }
+
+    function drawSplashes(dt) {
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      for (let i = splashes.length - 1; i >= 0; i -= 1) {
+        const drop = splashes[i];
+        drop.age += dt;
+        if (drop.age >= drop.life) {
+          splashes.splice(i, 1);
+          continue;
+        }
+        drop.vy += 520 * dt;
+        drop.x += drop.vx * dt;
+        drop.y += drop.vy * dt;
+        const fade = 1 - drop.age / drop.life;
+        const sparkle = 0.65 + Math.sin(drop.age * 18 + drop.twinkle) * 0.35;
+        if (drop.star) {
+          drawStarSparkle(
+            drop.x,
+            drop.y,
+            drop.size * fade * (1.8 + sparkle),
+            drop.age * 4 + drop.twinkle,
+            `rgb(255 209 102 / ${0.62 * fade})`,
+            `rgb(47 226 213 / ${0.42 * fade})`
+          );
+        } else {
+          drawRegularPolygon(
+            drop.x,
+            drop.y,
+            drop.size * fade * 1.4,
+            5,
+            drop.age * 5,
+            `rgb(47 226 213 / ${0.62 * fade})`,
+            `rgb(255 209 102 / ${0.28 * fade})`,
+            0.6
+          );
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawStarSparkle(x, y, size, rotation, fill, stroke) {
+      const points = [];
+      for (let i = 0; i < 10; i += 1) {
+        const r = i % 2 === 0 ? size : size * 0.38;
+        const angle = rotation + i * Math.PI / 5;
+        points.push({
+          x: x + Math.cos(angle) * r,
+          y: y + Math.sin(angle) * r
+        });
+      }
+      drawPolygon(points, fill, stroke, 0.65);
+    }
+
+    function drawEdgeShadow() {
+      const shade = ctx.createRadialGradient(centerX, centerY, radius * 0.62, centerX, centerY, radius);
+      shade.addColorStop(0, "rgb(47 226 213 / 0)");
+      shade.addColorStop(0.76, "rgb(47 226 213 / 0)");
+      shade.addColorStop(0.91, "rgb(11 111 145 / 0.055)");
+      shade.addColorStop(1, "rgb(0 52 92 / 0.11)");
+      ctx.fillStyle = shade;
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.save();
+      ctx.globalCompositeOperation = "multiply";
+      for (let ring = 0; ring < 2; ring += 1) {
+        const outer = 0.985 - ring * 0.032;
+        const inner = outer - 0.014;
+        for (let i = 0; i < polygonSides; i += 1) {
+          const a1 = (i / polygonSides) * Math.PI * 2;
+          const a2 = ((i + 1) / polygonSides) * Math.PI * 2;
+          const points = [
+            polygonPoint(a1, inner, 0),
+            polygonPoint(a2, inner, 0),
+            polygonPoint(a2, outer, 0),
+            polygonPoint(a1, outer, 0)
+          ];
+          drawPolygon(points, `rgb(0 60 105 / ${0.012 + ring * 0.008})`, null);
+        }
+      }
+      ctx.restore();
+    }
+
+    let lastTime = performance.now();
+    function render(now) {
+      const dt = clamp((now - lastTime) / 1000, 0.001, 0.04);
+      lastTime = now;
+
+      drawBaseWater(now);
+      drawRipples(dt);
+      drawGlints(dt, now);
+      drawSplashes(dt);
+      drawTears(dt, now);
+      drawEdgeShadow();
+
+      requestAnimationFrame(render);
+    }
+
+    function localPoint(event) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: event.clientX - rect.left,
+        y: event.clientY - rect.top
+      };
+    }
+
+    pool.addEventListener("pointermove", (event) => {
+      const point = localPoint(event);
+      const inside = distanceToCenter(point.x, point.y) <= radius * 0.94;
+      pointer.x = point.x;
+      pointer.y = point.y;
+      pointer.inside = inside;
+      if (!inside) return;
+
+      const now = performance.now();
+      if (now - pointer.lastSplash > 72) {
+        addSplash(point.x, point.y, now);
+      }
+    });
+
+    pool.addEventListener("pointerenter", (event) => {
+      const point = localPoint(event);
+      if (distanceToCenter(point.x, point.y) <= radius * 0.94) {
+        addSplash(point.x, point.y, performance.now());
+      }
+    });
+
+    pool.addEventListener("pointerleave", () => {
+      pointer.inside = false;
+    });
+
+    pool.addEventListener("click", (event) => {
+      const point = localPoint(event);
+      if (distanceToCenter(point.x, point.y) <= radius * 0.94) {
+        const now = performance.now();
+        hathorClickCount += 1;
+        hathorLaughUntil = now + 1200;
+
+        if (hathorClickCount % 5 === 0) {
+          hathorCryUntil = now + 2200;
+          hathorLaughUntil = 0;
+          addTearBurst(now);
+        }
+
+        if (hathorClickCount % 7 === 0) {
+          hathorAngryUntil = now + 2200;
+          hathorLaughUntil = 0;
+          if (hathorClickCount % 5 !== 0) {
+            hathorCryUntil = 0;
+          }
+        }
+
+        addSplash(point.x, point.y, now);
+      }
+    });
+
+    document.addEventListener("pointermove", (event) => {
+      gemCursor.style.opacity = "1";
+      gemCursor.style.transform = `translate3d(${event.clientX - 17}px, ${event.clientY - 17}px, 0)`;
+    });
+
+    document.addEventListener("pointerleave", () => {
+      gemCursor.style.opacity = "0";
+    });
+
+    window.addEventListener("resize", resize);
+    buildHathorSprite();
+    resize();
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>
