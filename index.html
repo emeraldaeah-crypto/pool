@@ -175,12 +175,174 @@
       animation: planets-orbit 46s linear infinite;
     }
 
+    .deep-stars,
+    .saturn-drift {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .deep-stars {
+      opacity: 0.82;
+      background:
+        radial-gradient(circle at 7% 12%, rgb(160 255 232 / 0.85) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 18% 84%, rgb(255 209 102 / 0.66) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 31% 27%, rgb(199 137 255 / 0.78) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 46% 63%, rgb(90 255 218 / 0.86) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 59% 18%, rgb(255 154 240 / 0.62) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 73% 78%, rgb(116 207 255 / 0.8) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 91% 34%, rgb(213 255 98 / 0.68) 0 1px, transparent 1.5px);
+      background-size: 74px 74px, 113px 113px, 147px 147px, 91px 91px, 166px 166px, 128px 128px, 189px 189px;
+      image-rendering: pixelated;
+      animation: tiny-star-swim 19s linear infinite;
+    }
+
+    .deep-stars::before,
+    .deep-stars::after {
+      position: absolute;
+      inset: -20%;
+      content: "";
+      background:
+        radial-gradient(circle at 12% 40%, rgb(255 255 255 / 0.58) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 42% 18%, rgb(90 255 218 / 0.52) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 68% 56%, rgb(199 137 255 / 0.52) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 88% 74%, rgb(255 209 102 / 0.48) 0 1px, transparent 1.5px);
+      background-size: 55px 55px, 83px 83px, 121px 121px, 151px 151px;
+      image-rendering: pixelated;
+      animation: tiny-star-eddy 31s linear infinite;
+    }
+
+    .deep-stars::after {
+      opacity: 0.55;
+      animation-duration: 43s;
+      animation-direction: reverse;
+    }
+
+    @keyframes tiny-star-swim {
+      to {
+        background-position: 74px -74px, -113px 113px, 147px 147px, -91px -91px, 166px -166px, -128px 128px, 189px 189px;
+      }
+    }
+
+    @keyframes tiny-star-eddy {
+      to {
+        transform: translate3d(-4%, 3%, 0) rotate(1turn);
+      }
+    }
+
+    .saturn-drift span {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      opacity: 0.68;
+      background:
+        radial-gradient(circle, #ffd166 0 22%, #a66dff 23% 43%, transparent 44%),
+        linear-gradient(13deg, transparent 0 31%, rgb(90 255 218 / 0.78) 32% 41%, transparent 42% 100%);
+      image-rendering: pixelated;
+      filter: drop-shadow(0 0 8px rgb(116 207 255 / 0.5));
+      animation: saturn-spin 24s steps(28) infinite, saturn-float 37s linear infinite;
+    }
+
+    .saturn-drift span:nth-child(1) {
+      left: 10%;
+      top: 20%;
+      scale: 0.62;
+      animation-duration: 22s, 41s;
+    }
+
+    .saturn-drift span:nth-child(2) {
+      left: 82%;
+      top: 18%;
+      scale: 0.5;
+      animation-duration: 31s, 53s;
+      animation-delay: -12s;
+    }
+
+    .saturn-drift span:nth-child(3) {
+      left: 69%;
+      top: 74%;
+      scale: 0.42;
+      animation-duration: 18s, 47s;
+      animation-delay: -25s;
+    }
+
+    .saturn-drift span:nth-child(4) {
+      left: 24%;
+      top: 69%;
+      scale: 0.36;
+      animation-duration: 27s, 59s;
+      animation-delay: -34s;
+    }
+
+    @keyframes saturn-spin {
+      to {
+        rotate: 1turn;
+      }
+    }
+
+    @keyframes saturn-float {
+      50% {
+        transform: translate3d(26px, -18px, 0);
+      }
+
+      100% {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
     .shooting-stars {
       position: fixed;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
       z-index: 0;
+    }
+
+    .comet-field {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .comet {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 92px;
+      height: 32px;
+      opacity: 0;
+      image-rendering: pixelated;
+      will-change: transform, opacity;
+    }
+
+    .comet::before {
+      position: absolute;
+      left: 38px;
+      top: 2px;
+      width: 10px;
+      height: 28px;
+      content: "";
+      background: #ff37d5;
+      clip-path: polygon(32% 0, 68% 0, 68% 32%, 100% 32%, 100% 68%, 68% 68%, 68% 100%, 32% 100%, 32% 68%, 0 68%, 0 32%, 32% 32%);
+      filter:
+        drop-shadow(0 0 8px rgb(255 55 213 / 0.95))
+        drop-shadow(0 0 20px rgb(255 55 213 / 0.68));
+    }
+
+    .comet::after {
+      position: absolute;
+      left: 26px;
+      top: 12px;
+      width: 34px;
+      height: 8px;
+      content: "";
+      background: rgb(255 154 240 / 0.92);
+      clip-path: polygon(0 20%, 100% 20%, 100% 80%, 0 80%);
+      filter: drop-shadow(0 0 12px rgb(255 55 213 / 0.72));
     }
 
     .ufo-field {
@@ -195,40 +357,107 @@
       position: absolute;
       left: 0;
       top: 0;
-      width: 58px;
-      height: 28px;
+      width: 68px;
+      height: 34px;
       opacity: 0;
       image-rendering: pixelated;
+      filter:
+        drop-shadow(0 0 7px rgb(84 255 114 / 0.86))
+        drop-shadow(0 0 18px rgb(84 255 114 / 0.42));
       will-change: transform, opacity;
+      animation: ufo-bit-flicker 620ms steps(2) infinite;
     }
 
     .ufo::before {
       position: absolute;
       left: 6px;
-      top: 10px;
-      width: 46px;
-      height: 12px;
+      top: 18px;
+      width: 6px;
+      height: 6px;
       content: "";
-      background:
-        linear-gradient(90deg, transparent 0 5%, #32ff8b 6% 18%, #b7ff4a 19% 48%, #32ff8b 49% 82%, transparent 83%);
-      clip-path: polygon(6% 50%, 20% 12%, 80% 12%, 94% 50%, 78% 88%, 22% 88%);
-      filter:
-        drop-shadow(0 0 6px rgb(88 255 100 / 0.95))
-        drop-shadow(0 0 16px rgb(88 255 100 / 0.55));
+      background: #54ff72;
+      box-shadow:
+        6px -6px 0 #8dff9d,
+        12px -10px 0 #d5ff62,
+        18px -12px 0 #54ff72,
+        24px -12px 0 #54ff72,
+        30px -12px 0 #d5ff62,
+        36px -10px 0 #54ff72,
+        42px -6px 0 #8dff9d,
+        48px 0 0 #54ff72,
+        6px 0 0 #54ff72,
+        12px 0 0 #54ff72,
+        18px 0 0 #d5ff62,
+        24px 0 0 #54ff72,
+        30px 0 0 #54ff72,
+        36px 0 0 #d5ff62,
+        42px 0 0 #54ff72,
+        12px 6px 0 rgb(84 255 114 / 0.78),
+        18px 6px 0 rgb(213 255 98 / 0.9),
+        24px 6px 0 rgb(84 255 114 / 0.78),
+        30px 6px 0 rgb(84 255 114 / 0.78),
+        36px 6px 0 rgb(213 255 98 / 0.9),
+        42px 6px 0 rgb(84 255 114 / 0.78),
+        18px 12px 0 rgb(84 255 114 / 0.32),
+        30px 12px 0 rgb(84 255 114 / 0.32);
     }
 
     .ufo::after {
       position: absolute;
-      left: 18px;
-      top: 2px;
-      width: 22px;
-      height: 16px;
+      left: 20px;
+      top: 4px;
+      width: 6px;
+      height: 6px;
       content: "";
-      background: linear-gradient(180deg, rgb(167 255 238 / 0.86), rgb(49 255 139 / 0.22));
-      clip-path: polygon(50% 0, 82% 20%, 100% 70%, 76% 100%, 24% 100%, 0 70%, 18% 20%);
+      background: rgb(223 255 228 / 0.92);
+      box-shadow:
+        6px -4px 0 rgb(118 255 151 / 0.82),
+        12px -4px 0 rgb(223 255 228 / 0.92),
+        18px 0 0 rgb(118 255 151 / 0.82),
+        -6px 6px 0 rgb(84 255 114 / 0.68),
+        0 6px 0 rgb(175 255 185 / 0.72),
+        6px 6px 0 rgb(175 255 185 / 0.72),
+        12px 6px 0 rgb(175 255 185 / 0.72),
+        18px 6px 0 rgb(84 255 114 / 0.68);
+    }
+
+    @keyframes ufo-bit-flicker {
+      50% {
+        filter:
+          drop-shadow(0 0 11px rgb(84 255 114 / 1))
+          drop-shadow(0 0 24px rgb(213 255 98 / 0.54));
+      }
     }
 
     .ufo-trail-star {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 7px;
+      height: 7px;
+      pointer-events: none;
+      opacity: 0;
+      image-rendering: pixelated;
+      background: #8dff9d;
+      clip-path: polygon(50% 0, 62% 34%, 100% 50%, 62% 66%, 50% 100%, 38% 66%, 0 50%, 38% 34%);
+      filter: drop-shadow(0 0 8px rgb(84 255 114 / 0.86));
+      animation: ufo-trail-fade 2.8s steps(8) forwards;
+      z-index: 1;
+    }
+
+    @keyframes ufo-trail-fade {
+      0% {
+        opacity: 1;
+        scale: 1.05;
+      }
+
+      100% {
+        opacity: 0;
+        scale: 0.16;
+      }
+    }
+
+    .comet-trail-star {
       position: fixed;
       left: 0;
       top: 0;
@@ -237,14 +466,14 @@
       pointer-events: none;
       opacity: 0;
       image-rendering: pixelated;
-      background: #b7ff4a;
+      background: #ff75e6;
       clip-path: polygon(50% 0, 62% 34%, 100% 50%, 62% 66%, 50% 100%, 38% 66%, 0 50%, 38% 34%);
-      filter: drop-shadow(0 0 8px rgb(88 255 100 / 0.9));
-      animation: ufo-trail-fade 1.8s steps(8) forwards;
+      filter: drop-shadow(0 0 8px rgb(255 55 213 / 0.9));
+      animation: comet-trail-fade 2.4s steps(8) forwards;
       z-index: 1;
     }
 
-    @keyframes ufo-trail-fade {
+    @keyframes comet-trail-fade {
       0% {
         opacity: 1;
         scale: 1.15;
@@ -395,7 +624,10 @@
   </style>
 </head>
 <body>
+  <div class="deep-stars" aria-hidden="true"></div>
+  <div class="saturn-drift" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="shooting-stars" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="comet-field" aria-hidden="true"><div class="comet"></div></div>
   <div class="ufo-field" aria-hidden="true"><div class="ufo"></div></div>
   <div class="gem-cursor" aria-hidden="true"></div>
   <main class="pool" aria-label="揺れる丸い水面">
@@ -407,14 +639,16 @@
     const ctx = canvas.getContext("2d", { alpha: false });
     const pool = document.querySelector(".pool");
     const gemCursor = document.querySelector(".gem-cursor");
+    const comet = document.querySelector(".comet");
+    const cometField = document.querySelector(".comet-field");
     const ufo = document.querySelector(".ufo");
     const ufoField = document.querySelector(".ufo-field");
     const ripples = [];
     const splashes = [];
     const glints = [];
     const tears = [];
-    const starBursts = [];
-    const ufoTrails = [];
+    const tearDragons = [];
+    const petals = [];
     const pointer = { x: 0, y: 0, inside: false, lastSplash: 0 };
     const hathorSprite = document.createElement("canvas");
     const hathorSpriteCtx = hathorSprite.getContext("2d");
@@ -430,8 +664,12 @@
     let hathorCryUntil = 0;
     let hathorAngryUntil = 0;
     let hathorClickCount = 0;
-    let nextUfoAt = 2200 + Math.random() * 5000;
+    let hathorCryMode = "normal";
+    let nextCometAt = 60000 + Math.random() * 8000;
+    let activeComet = null;
+    let nextUfoAt = 14000 + Math.random() * 9000;
     let activeUfo = null;
+    let nextPetalAt = 50000 + Math.random() * 12000;
 
     const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
     const distanceToCenter = (x, y) => Math.hypot(x - centerX, y - centerY);
@@ -650,44 +888,25 @@
       if (tears.length > 90) tears.splice(0, tears.length - 90);
     }
 
-    function addConfusionStarBurst(now) {
+    function addTearDragon(now) {
       const face = hathorFacePoint(now);
       const origin = {
         x: (face.leftEye.x + face.rightEye.x) / 2,
-        y: (face.leftEye.y + face.rightEye.y) / 2 + radius * 0.05
+        y: (face.leftEye.y + face.rightEye.y) / 2 + radius * 0.04
       };
 
-      for (let i = 0; i < 54; i += 1) {
-        const angle = (i / 54) * Math.PI * 2 + Math.random() * 0.42;
-        const speed = 70 + Math.random() * 210;
-        starBursts.push({
-          x: origin.x + Math.cos(angle) * radius * 0.02,
-          y: origin.y + Math.sin(angle) * radius * 0.02,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          size: 3.8 + Math.random() * 8.2,
-          age: 0,
-          life: 0.9 + Math.random() * 0.85,
-          rotation: Math.random() * Math.PI * 2,
-          spin: (Math.random() - 0.5) * 8,
-          color: Math.random() > 0.5 ? "gold" : "teal"
-        });
-      }
-
-      starBursts.push({
+      const direction = Math.random() > 0.5 ? 1 : -1;
+      tearDragons.push({
         x: origin.x,
         y: origin.y,
-        vx: 0,
-        vy: 0,
-        size: radius * 0.075,
+        vx: direction * (42 + Math.random() * 28),
+        vy: -18 - Math.random() * 22,
         age: 0,
-        life: 0.7,
-        rotation: Math.random() * Math.PI * 2,
-        spin: 3.5,
-        color: "gold"
+        life: 3.2,
+        phase: Math.random() * Math.PI * 2,
+        direction
       });
-
-      if (starBursts.length > 180) starBursts.splice(0, starBursts.length - 180);
+      if (tearDragons.length > 4) tearDragons.shift();
     }
 
     function addGlint(now) {
@@ -739,7 +958,6 @@
       drawCaustics(time);
       drawRotatingSphereBands(time);
       drawSerpent(time);
-      drawSmallSerpent(time);
       drawPolygonSheen(time);
     }
 
@@ -747,39 +965,70 @@
       drawSerpentBody(time, {
         phase: 0,
         scaleDivisor: 190,
-        offsetX: 0.14,
-        offsetY: 0.17,
+        offsetX: 0.1,
+        offsetY: 0.14,
         length: 0.44,
         alpha: 0.9,
         speed: 1
       });
     }
 
-    function drawSmallSerpent(time) {
-      drawSerpentBody(time, {
-        phase: 2.4,
-        scaleDivisor: 285,
-        offsetX: -0.2,
-        offsetY: -0.12,
-        length: 0.31,
-        alpha: 0.72,
-        speed: 1.36
-      });
-    }
-
     function drawSerpentBody(time, options) {
       const t = time * 0.001 * options.speed + options.phase;
-      const orbit = radius * 0.34;
-      const baseX = centerX + Math.cos(t * 0.45) * orbit * 0.5 + radius * options.offsetX;
-      const baseY = centerY + Math.sin(t * 0.37) * orbit * 0.3 + radius * options.offsetY;
+      const pattern = Math.floor(t / 7) % 4;
+      const orbit = radius * (pattern === 1 ? 0.26 : 0.34);
+      let baseX = centerX + Math.cos(t * 0.45) * orbit * 0.5 + radius * options.offsetX;
+      let baseY = centerY + Math.sin(t * 0.37) * orbit * 0.3 + radius * options.offsetY;
+      let pathAngle = Math.sin(t * 0.34) * 0.65;
+
+      const ghostHeadX = baseX + Math.cos(pathAngle) * radius * options.length * 0.5;
+      const ghostHeadY = baseY + Math.sin(pathAngle) * radius * options.length * 0.5;
+      if (pointer.inside) {
+        const dx = ghostHeadX - pointer.x;
+        const dy = ghostHeadY - pointer.y;
+        const dist = Math.max(1, Math.hypot(dx, dy));
+        const fear = clamp(1 - dist / (radius * 0.56), 0, 1);
+        if (fear > 0) {
+          const power = fear * fear;
+          baseX += (dx / dist) * radius * 0.36 * power;
+          baseY += (dy / dist) * radius * 0.28 * power;
+          pathAngle += Math.atan2(dy, dx) * 0.72 * power;
+        }
+      }
+
+      const edgeDist = Math.hypot(baseX - centerX, baseY - centerY);
+      const maxDist = radius * 0.62;
+      if (edgeDist > maxDist) {
+        const pull = (edgeDist - maxDist) / edgeDist;
+        baseX -= (baseX - centerX) * pull;
+        baseY -= (baseY - centerY) * pull;
+      }
+
       const scale = radius / options.scaleDivisor;
       const points = [];
 
-      for (let i = 0; i < 12; i += 1) {
-        const u = i / 11;
+      for (let i = 0; i < 16; i += 1) {
+        const u = i / 15;
+        const along = (u - 0.5) * radius * options.length;
+        const curl = pattern === 1
+          ? Math.sin(u * Math.PI * 2 + t * 3.4) * radius * 0.12
+          : pattern === 2
+            ? Math.sin(u * Math.PI * 5.4 + t * 2.2) * radius * 0.055
+            : pattern === 3
+              ? Math.sin(u * Math.PI * 3.2 + t * 4.1) * radius * 0.04 + Math.cos(u * Math.PI * 7.2 - t * 1.6) * radius * 0.026
+              : Math.sin(u * Math.PI * 2.6 + t * 2.1) * radius * 0.035;
+        const loopX = pattern === 1 ? Math.cos(u * Math.PI * 2 + t * 2.6) * radius * 0.055 : 0;
+        const forward = {
+          x: Math.cos(pathAngle),
+          y: Math.sin(pathAngle)
+        };
+        const normal = {
+          x: -Math.sin(pathAngle),
+          y: Math.cos(pathAngle)
+        };
         points.push({
-          x: baseX - radius * options.length * 0.5 + u * radius * options.length,
-          y: baseY + Math.sin(u * Math.PI * 2.4 + t * 2.1) * radius * 0.035
+          x: baseX + forward.x * (along + loopX) + normal.x * curl,
+          y: baseY + forward.y * (along + loopX) + normal.y * curl
         });
       }
 
@@ -791,7 +1040,8 @@
         const p1 = points[i];
         const p2 = points[i + 1];
         const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
-        const size = (5.5 - Math.abs(i - 5.5) * 0.28) * scale;
+        const bodyCenter = (points.length - 1) / 2;
+        const size = (5.8 - Math.abs(i - bodyCenter) * 0.22) * scale;
         ctx.save();
         ctx.translate(p1.x, p1.y);
         ctx.rotate(angle);
@@ -860,7 +1110,10 @@
         drawHathorLaugh(x, y, drawWidth, drawHeight, time);
       }
       if (time < hathorCryUntil) {
-        drawHathorCryingFace(x, y, drawWidth, drawHeight, time);
+        drawHathorCryingFace(x, y, drawWidth, drawHeight, time, hathorCryMode);
+      }
+      if (isHathorShy(time) && time >= hathorLaughUntil && time >= hathorCryUntil && time >= hathorAngryUntil) {
+        drawHathorShyFace(x, y, drawWidth, drawHeight, time);
       }
 
       ctx.globalAlpha = 0.48;
@@ -952,7 +1205,43 @@
       pixel(68, 27, 18, 2, "rgb(255 209 102 / 0.75)");
     }
 
-    function drawHathorCryingFace(x, y, drawWidth, drawHeight, time) {
+    function isHathorShy(time) {
+      const phase = time % 30000;
+      return phase < 3600;
+    }
+
+    function drawHathorShyFace(x, y, drawWidth, drawHeight, time) {
+      const sx = drawWidth / hathorSprite.width;
+      const sy = drawHeight / hathorSprite.height;
+      const blink = Math.sin(time * 0.018) > 0 ? 1 : 0;
+      const glow = 0.5 + Math.sin(time * 0.01) * 0.2;
+
+      function pixel(px, py, pw, ph, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(
+          Math.round(x + px * sx),
+          Math.round(y + py * sy),
+          Math.max(1, Math.round(pw * sx)),
+          Math.max(1, Math.round(ph * sy))
+        );
+      }
+
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      pixel(58, 40, 7, 4, `rgb(255 111 174 / ${0.5 + glow * 0.28})`);
+      pixel(87, 40, 7, 4, `rgb(255 111 174 / ${0.5 + glow * 0.28})`);
+      pixel(56, 45, 11, 3, `rgb(255 55 213 / ${0.18 + glow * 0.14})`);
+      pixel(86, 45, 11, 3, `rgb(255 55 213 / ${0.18 + glow * 0.14})`);
+      ctx.globalCompositeOperation = "source-over";
+      pixel(66, 36 + blink, 6, 2, "#071a31");
+      pixel(79, 36 + blink, 6, 2, "#071a31");
+      pixel(73, 45, 9, 2, "#7c2844");
+      pixel(68, 31, 6, 2, "rgb(255 209 102 / 0.72)");
+      pixel(79, 31, 6, 2, "rgb(255 209 102 / 0.72)");
+      ctx.restore();
+    }
+
+    function drawHathorCryingFace(x, y, drawWidth, drawHeight, time, mode = "normal") {
       const sx = drawWidth / hathorSprite.width;
       const sy = drawHeight / hathorSprite.height;
       const pulse = Math.sin(time * 0.02) > 0 ? 1 : 0;
@@ -973,6 +1262,105 @@
       pixel(82, 40, 3, 8 + pulse, "rgb(90 255 218 / 0.82)");
       pixel(72, 44, 11, 2, "#52213f");
       pixel(70, 48, 15, 2, "rgb(255 209 102 / 0.24)");
+      if (mode === "closed") {
+        pixel(64, 35, 9, 2, "#071a31");
+        pixel(78, 35, 9, 2, "#071a31");
+        pixel(66, 39, 4, 10 + pulse, "rgb(90 255 218 / 0.9)");
+        pixel(83, 39, 4, 10 + pulse, "rgb(90 255 218 / 0.9)");
+        pixel(60, 42, 6, 4, "rgb(255 111 174 / 0.66)");
+        pixel(88, 42, 6, 4, "rgb(255 111 174 / 0.66)");
+        pixel(72, 45, 10, 2, "#7c2844");
+        pixel(73, 48, 7, 2, "rgb(255 209 221 / 0.54)");
+      }
+      if (mode === "dragon") {
+        pixel(64, 34, 8, 2, "#071a31");
+        pixel(78, 34, 8, 2, "#071a31");
+        pixel(66, 39, 5, 12 + pulse, "rgb(90 255 218 / 0.92)");
+        pixel(82, 39, 5, 12 + pulse, "rgb(90 255 218 / 0.92)");
+        pixel(70, 45, 16, 3, "#7c2844");
+        pixel(61, 43, 5, 4, "rgb(255 111 174 / 0.58)");
+        pixel(88, 43, 5, 4, "rgb(255 111 174 / 0.58)");
+      }
+    }
+
+    function addPetalFall(now) {
+      const face = hathorFacePoint(now);
+      const colors = [
+        "255 111 174",
+        "255 154 240",
+        "255 209 221",
+        "213 255 98",
+        "199 137 255"
+      ];
+      const count = 24 + Math.floor(Math.random() * 14);
+
+      for (let i = 0; i < count; i += 1) {
+        const spread = radius * (0.18 + Math.random() * 0.5);
+        petals.push({
+          x: face.leftEye.x + radius * 0.05 + (Math.random() - 0.5) * spread,
+          y: face.leftEye.y - radius * (0.28 + Math.random() * 0.26),
+          vx: (Math.random() - 0.5) * 18,
+          vy: 12 + Math.random() * 26,
+          age: -Math.random() * 1.25,
+          life: 4.2 + Math.random() * 2.4,
+          size: 2.2 + Math.random() * 4.2,
+          sway: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.012,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+
+      if (petals.length > 120) petals.splice(0, petals.length - 120);
+      nextPetalAt = now + 50000 + (Math.random() - 0.5) * 16000;
+    }
+
+    function drawPetals(dt, time) {
+      if (time >= nextPetalAt) {
+        addPetalFall(time);
+      }
+
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+
+      for (let i = petals.length - 1; i >= 0; i -= 1) {
+        const petal = petals[i];
+        petal.age += dt;
+        if (petal.age < 0) continue;
+        if (petal.age >= petal.life) {
+          petals.splice(i, 1);
+          continue;
+        }
+
+        const progress = petal.age / petal.life;
+        const sway = Math.sin(time * 0.0027 + petal.sway + progress * Math.PI * 3.2);
+        petal.x += (petal.vx + sway * 18) * dt;
+        petal.y += (petal.vy + progress * 24) * dt;
+
+        const fade = Math.sin(progress * Math.PI);
+        const rotation = time * petal.spin + petal.sway + sway * 0.7;
+        const w = petal.size * (1.2 + Math.abs(sway) * 0.55);
+        const h = petal.size * (1.8 - Math.abs(sway) * 0.35);
+
+        ctx.save();
+        ctx.translate(petal.x, petal.y);
+        ctx.rotate(rotation);
+        drawPolygon(
+          [
+            { x: 0, y: -h },
+            { x: w, y: -h * 0.18 },
+            { x: w * 0.35, y: h },
+            { x: -w * 0.72, y: h * 0.38 }
+          ],
+          `rgb(${petal.color} / ${0.28 + fade * 0.58})`,
+          `rgb(255 255 255 / ${0.08 + fade * 0.18})`,
+          0.5
+        );
+        ctx.fillStyle = `rgb(255 255 255 / ${fade * 0.18})`;
+        ctx.fillRect(Math.round(-w * 0.2), Math.round(-h * 0.25), Math.max(1, Math.round(w * 0.34)), Math.max(1, Math.round(h * 0.18)));
+        ctx.restore();
+      }
+
+      ctx.restore();
     }
 
     function drawTears(dt, time) {
@@ -1006,56 +1394,135 @@
       ctx.restore();
     }
 
-    function drawConfusionStarBursts(dt, time) {
+    function drawTearDragons(dt, time) {
       ctx.save();
       ctx.globalCompositeOperation = "screen";
 
-      for (let i = starBursts.length - 1; i >= 0; i -= 1) {
-        const star = starBursts[i];
-        star.age += dt;
-        if (star.age >= star.life) {
-          starBursts.splice(i, 1);
+      for (let i = tearDragons.length - 1; i >= 0; i -= 1) {
+        const dragon = tearDragons[i];
+        dragon.age += dt;
+        if (dragon.age >= dragon.life) {
+          tearDragons.splice(i, 1);
           continue;
         }
 
-        const progress = star.age / star.life;
+        const progress = dragon.age / dragon.life;
         const fade = 1 - progress;
-        const twinkle = 0.55 + Math.sin(time * 0.028 + star.rotation) * 0.35;
-        star.vx *= 1 - dt * 0.55;
-        star.vy *= 1 - dt * 0.55;
-        star.x += star.vx * dt;
-        star.y += star.vy * dt;
-        star.rotation += star.spin * dt;
+        dragon.x += dragon.vx * dt;
+        dragon.y += dragon.vy * dt;
+        dragon.vy += Math.sin(time * 0.006 + dragon.phase) * dt * 18;
 
-        const fill = star.color === "gold"
-          ? `rgb(255 209 102 / ${0.78 * fade})`
-          : `rgb(90 255 218 / ${0.72 * fade})`;
-        const stroke = star.color === "gold"
-          ? `rgb(90 255 218 / ${0.38 * fade * twinkle})`
-          : `rgb(255 209 102 / ${0.42 * fade * twinkle})`;
+        const points = [];
+        for (let j = 0; j < 9; j += 1) {
+          const u = j / 8;
+          points.push({
+            x: dragon.x - dragon.direction * u * radius * 0.24,
+            y: dragon.y + Math.sin(u * Math.PI * 3 + time * 0.008 + dragon.phase) * radius * 0.025
+          });
+        }
 
+        for (let j = 0; j < points.length - 1; j += 1) {
+          const p1 = points[j];
+          const p2 = points[j + 1];
+          const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+          ctx.save();
+          ctx.translate(p1.x, p1.y);
+          ctx.rotate(angle);
+          drawRegularPolygon(
+            0,
+            0,
+            radius * (0.014 + j * 0.001) * fade,
+            5,
+            time * 0.004,
+            `rgb(90 255 218 / ${0.52 * fade})`,
+            `rgb(255 209 102 / ${0.32 * fade})`,
+            0.55
+          );
+          ctx.restore();
+        }
+
+        const head = points[0];
+        drawPolygon(
+          [
+            { x: head.x + dragon.direction * radius * 0.025, y: head.y },
+            { x: head.x - dragon.direction * radius * 0.012, y: head.y - radius * 0.018 },
+            { x: head.x - dragon.direction * radius * 0.02, y: head.y + radius * 0.018 }
+          ],
+          `rgb(255 209 102 / ${0.74 * fade})`,
+          `rgb(255 55 213 / ${0.34 * fade})`,
+          0.6
+        );
         drawStarSparkle(
-          star.x,
-          star.y,
-          star.size * (0.9 + twinkle),
-          star.rotation,
-          fill,
-          stroke
+          head.x + dragon.direction * radius * 0.028,
+          head.y,
+          radius * 0.012 * fade,
+          time * 0.01,
+          `rgb(255 55 213 / ${0.7 * fade})`,
+          `rgb(90 255 218 / ${0.5 * fade})`
         );
       }
       ctx.restore();
     }
 
+    function startCometFlight(now) {
+      const fromLeft = Math.random() > 0.5;
+      const y = 70 + Math.random() * (window.innerHeight * 0.62);
+      activeComet = {
+        startedAt: now,
+        duration: 3200 + Math.random() * 1500,
+        fromX: fromLeft ? -120 : window.innerWidth + 120,
+        toX: fromLeft ? window.innerWidth + 130 : -130,
+        y,
+        amp: 24 + Math.random() * 38,
+        phase: Math.random() * Math.PI * 2,
+        lastTrailAt: 0
+      };
+      comet.style.opacity = "1";
+    }
+
+    function addCometTrailStar(x, y) {
+      const star = document.createElement("span");
+      star.className = "comet-trail-star";
+      star.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+      star.style.background = Math.random() > 0.45 ? "#ff37d5" : "#ff9af0";
+      cometField.appendChild(star);
+      window.setTimeout(() => star.remove(), 2500);
+    }
+
+    function updateComet(now) {
+      if (!activeComet && now >= nextCometAt) {
+        startCometFlight(now);
+      }
+      if (!activeComet) return;
+
+      const progress = (now - activeComet.startedAt) / activeComet.duration;
+      if (progress >= 1) {
+        activeComet = null;
+        comet.style.opacity = "0";
+        nextCometAt = now + 60000 + (Math.random() - 0.5) * 10000;
+        return;
+      }
+
+      const ease = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+      const x = activeComet.fromX + (activeComet.toX - activeComet.fromX) * ease;
+      const y = activeComet.y
+        + Math.sin(progress * Math.PI * 3 + activeComet.phase) * activeComet.amp
+        + Math.sin(progress * Math.PI * 9) * 8;
+      const tilt = Math.sin(progress * Math.PI * 5 + activeComet.phase) * 16;
+      comet.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${tilt}deg)`;
+
+      activeComet.lastTrailAt = now;
+    }
+
     function startUfoFlight(now) {
       const fromLeft = Math.random() > 0.5;
-      const y = 120 + Math.random() * (window.innerHeight * 0.42);
       activeUfo = {
         startedAt: now,
-        duration: 4200 + Math.random() * 1800,
-        fromX: fromLeft ? -80 : window.innerWidth + 80,
-        toX: fromLeft ? window.innerWidth + 90 : -90,
-        y,
-        amp: 18 + Math.random() * 28,
+        duration: 5200 + Math.random() * 2300,
+        fromX: fromLeft ? -110 : window.innerWidth + 110,
+        toX: fromLeft ? window.innerWidth + 110 : -110,
+        y: 56 + Math.random() * (window.innerHeight * 0.48),
+        amp: 34 + Math.random() * 52,
         phase: Math.random() * Math.PI * 2,
         lastTrailAt: 0
       };
@@ -1066,9 +1533,9 @@
       const star = document.createElement("span");
       star.className = "ufo-trail-star";
       star.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
-      star.style.background = Math.random() > 0.45 ? "#b7ff4a" : "#63ffd5";
+      star.style.background = Math.random() > 0.35 ? "#54ff72" : "#d5ff62";
       ufoField.appendChild(star);
-      window.setTimeout(() => star.remove(), 1900);
+      window.setTimeout(() => star.remove(), 3000);
     }
 
     function updateUfo(now) {
@@ -1081,21 +1548,21 @@
       if (progress >= 1) {
         activeUfo = null;
         ufo.style.opacity = "0";
-        nextUfoAt = now + 20000 + (Math.random() - 0.5) * 6000;
+        nextUfoAt = now + 20000 + (Math.random() - 0.5) * 9000;
         return;
       }
 
       const ease = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
       const x = activeUfo.fromX + (activeUfo.toX - activeUfo.fromX) * ease;
       const y = activeUfo.y
-        + Math.sin(progress * Math.PI * 4 + activeUfo.phase) * activeUfo.amp
-        + Math.sin(progress * Math.PI * 13) * 6;
-      const tilt = Math.sin(progress * Math.PI * 6 + activeUfo.phase) * 12;
+        + Math.sin(progress * Math.PI * 2.6 + activeUfo.phase) * activeUfo.amp
+        + Math.sin(progress * Math.PI * 10.5) * 12;
+      const tilt = Math.sin(progress * Math.PI * 7 + activeUfo.phase) * 20;
       ufo.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${tilt}deg)`;
 
-      if (now - activeUfo.lastTrailAt > 190) {
+      if (now - activeUfo.lastTrailAt > 130) {
         activeUfo.lastTrailAt = now;
-        addUfoTrailStar(x + 24 + (Math.random() - 0.5) * 18, y + 18 + (Math.random() - 0.5) * 16);
+        addUfoTrailStar(x + 20 + (Math.random() - 0.5) * 28, y + 22 + (Math.random() - 0.5) * 18);
       }
     }
 
@@ -1381,9 +1848,11 @@
       drawRipples(dt);
       drawGlints(dt, now);
       drawSplashes(dt);
+      drawPetals(dt, now);
       drawTears(dt, now);
-      drawConfusionStarBursts(dt, now);
+      drawTearDragons(dt, now);
       drawEdgeShadow();
+      updateComet(now);
       updateUfo(now);
 
       requestAnimationFrame(render);
@@ -1431,15 +1900,29 @@
 
         if (hathorClickCount % 5 === 0) {
           hathorCryUntil = now + 2200;
+          hathorCryMode = "normal";
           hathorLaughUntil = 0;
           addTearBurst(now);
-          addConfusionStarBurst(now);
+        }
+
+        if (hathorClickCount % 6 === 0 && hathorClickCount % 10 !== 0) {
+          hathorCryUntil = now + 2500;
+          hathorCryMode = "closed";
+          hathorLaughUntil = 0;
+          addTearBurst(now);
+        }
+
+        if (hathorClickCount % 10 === 0) {
+          hathorCryUntil = now + 2800;
+          hathorCryMode = "dragon";
+          hathorLaughUntil = 0;
+          addTearDragon(now);
         }
 
         if (hathorClickCount % 7 === 0) {
           hathorAngryUntil = now + 2200;
           hathorLaughUntil = 0;
-          if (hathorClickCount % 5 !== 0) {
+          if (hathorClickCount % 5 !== 0 && hathorClickCount % 6 !== 0) {
             hathorCryUntil = 0;
           }
         }
