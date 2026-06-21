@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>Pool</title>
   <style>
     :root {
@@ -47,6 +47,10 @@
       margin: 0;
       overflow: hidden;
       cursor: none;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-text-size-adjust: 100%;
       background:
         radial-gradient(circle at 72% 22%, rgb(85 34 136 / 0.34), transparent 0 18vmin),
         radial-gradient(circle at 22% 72%, rgb(0 163 156 / 0.22), transparent 0 24vmin),
@@ -54,10 +58,49 @@
     }
 
     body {
+      --gem-a: #4fffc8;
+      --gem-b: #007d5b;
+      --gem-c: #78ffd8;
+      --gem-d: #00b984;
+      --gem-e: #023d35;
+      --gem-glow: 52 255 190;
+      --gem-glow-soft: 31 231 181;
+      --gem-shadow: 0 85 67;
+      --gem-bit-a: 79 255 200;
+      --gem-bit-b: 179 255 230;
+      --gem-bit-c: 255 255 255;
       display: grid;
       place-items: center;
       min-height: 100vh;
       font-family: system-ui, sans-serif;
+    }
+
+    body[data-gem="sapphire"] {
+      --gem-a: #66d9ff;
+      --gem-b: #053a99;
+      --gem-c: #9feaff;
+      --gem-d: #2176ff;
+      --gem-e: #061a4c;
+      --gem-glow: 102 217 255;
+      --gem-glow-soft: 33 118 255;
+      --gem-shadow: 6 26 76;
+      --gem-bit-a: 102 217 255;
+      --gem-bit-b: 159 234 255;
+      --gem-bit-c: 221 246 255;
+    }
+
+    body[data-gem="amethyst"] {
+      --gem-a: #d69cff;
+      --gem-b: #5e1fb2;
+      --gem-c: #f0c7ff;
+      --gem-d: #9d55ff;
+      --gem-e: #27104d;
+      --gem-glow: 214 156 255;
+      --gem-glow-soft: 157 85 255;
+      --gem-shadow: 39 16 77;
+      --gem-bit-a: 214 156 255;
+      --gem-bit-b: 240 199 255;
+      --gem-bit-c: 255 255 255;
     }
 
     .gem-cursor {
@@ -80,29 +123,45 @@
       inset: 2px;
       content: "";
       background:
-        conic-gradient(from 18deg, #4fffc8, #007d5b, #78ffd8, #00b984, #023d35, #33f0b2, #4fffc8);
+        conic-gradient(from 18deg, rgb(from var(--gem-a) r g b / 0.64), rgb(from var(--gem-b) r g b / 0.42), rgb(from var(--gem-c) r g b / 0.7), rgb(from var(--gem-d) r g b / 0.5), rgb(from var(--gem-e) r g b / 0.34), rgb(from var(--gem-a) r g b / 0.62), rgb(from var(--gem-c) r g b / 0.68));
       clip-path: polygon(50% 0, 65% 18%, 91% 9%, 82% 35%, 100% 50%, 82% 65%, 91% 91%, 65% 82%, 50% 100%, 35% 82%, 9% 91%, 18% 65%, 0 50%, 18% 35%, 9% 9%, 35% 18%);
       box-shadow:
-        inset 7px 0 0 rgb(147 255 224 / 0.38),
-        inset -7px -6px 0 rgb(0 85 67 / 0.45),
-        inset 0 8px 0 rgb(255 209 102 / 0.18);
+        inset 7px 0 0 rgb(255 255 255 / 0.18),
+        inset -7px -6px 0 rgb(var(--gem-shadow) / 0.24),
+        inset 0 8px 0 rgb(255 255 255 / 0.1);
       filter:
-        drop-shadow(0 0 5px rgb(52 255 190 / 0.95))
-        drop-shadow(0 0 10px rgb(31 231 181 / 0.66));
+        drop-shadow(0 0 5px rgb(var(--gem-glow) / 0.68))
+        drop-shadow(0 0 12px rgb(var(--gem-glow-soft) / 0.38));
       animation: gem-spin 2.8s steps(14) infinite, gem-pulse 680ms steps(2) infinite;
     }
 
     .gem-cursor::after {
       position: absolute;
-      left: -8px;
-      top: -8px;
-      width: 50px;
-      height: 50px;
+      left: 15px;
+      top: 15px;
+      width: 4px;
+      height: 4px;
       content: "";
-      background:
-        conic-gradient(from 0deg, transparent 0 5%, rgb(255 209 102 / 0.95) 6% 8%, transparent 9% 18%, rgb(56 255 196 / 0.9) 19% 21%, transparent 22% 34%, rgb(179 255 230 / 0.78) 35% 37%, transparent 38% 100%);
-      clip-path: polygon(50% 0, 56% 39%, 93% 25%, 61% 51%, 100% 50%, 61% 56%, 93% 75%, 56% 61%, 50% 100%, 44% 61%, 7% 75%, 39% 56%, 0 50%, 39% 51%, 7% 25%, 44% 39%);
+      background: rgb(var(--gem-bit-a) / 0.42);
+      box-shadow:
+        0 -22px 0 rgb(var(--gem-bit-a) / 0.34),
+        9px -18px 0 rgb(var(--gem-bit-b) / 0.3),
+        19px -8px 0 rgb(var(--gem-bit-c) / 0.22),
+        23px 3px 0 rgb(var(--gem-bit-a) / 0.28),
+        15px 15px 0 rgb(var(--gem-bit-b) / 0.24),
+        3px 23px 0 rgb(255 255 255 / 0.2),
+        -10px 18px 0 rgb(var(--gem-bit-a) / 0.26),
+        -21px 7px 0 rgb(var(--gem-bit-b) / 0.32),
+        -19px -9px 0 rgb(var(--gem-bit-c) / 0.18),
+        -8px -18px 0 rgb(var(--gem-bit-b) / 0.3),
+        0 -30px 0 rgb(var(--gem-bit-a) / 0.16),
+        29px 0 0 rgb(var(--gem-bit-c) / 0.16),
+        0 30px 0 rgb(var(--gem-bit-a) / 0.14),
+        -29px 0 0 rgb(var(--gem-bit-b) / 0.16);
       animation: gem-burst 520ms steps(4) infinite;
+      filter:
+        drop-shadow(0 0 5px rgb(var(--gem-bit-a) / 0.36))
+        drop-shadow(0 0 9px rgb(255 255 255 / 0.18));
       mix-blend-mode: screen;
     }
 
@@ -116,27 +175,27 @@
       50% {
         scale: 1.12;
         filter:
-          drop-shadow(0 0 9px rgb(52 255 190 / 1))
-          drop-shadow(0 0 22px rgb(255 209 102 / 0.8));
+          drop-shadow(0 0 9px rgb(var(--gem-glow) / 0.72))
+          drop-shadow(0 0 22px rgb(var(--gem-bit-b) / 0.42));
       }
     }
 
     @keyframes gem-burst {
       0% {
-        scale: 0.72;
-        opacity: 0.35;
+        scale: 0.56;
+        opacity: 0.18;
         rotate: 0deg;
       }
 
       50% {
         scale: 1.08;
-        opacity: 0.95;
+        opacity: 0.64;
       }
 
       100% {
-        scale: 1.28;
-        opacity: 0.18;
-        rotate: 45deg;
+        scale: 1.42;
+        opacity: 0.12;
+        rotate: 90deg;
       }
     }
 
@@ -164,12 +223,12 @@
     }
 
     body::after {
-      opacity: 0.72;
+      opacity: 0.42;
       background:
-        radial-gradient(circle at 18% 26%, #c789ff 0 9px, #6f39b6 10px 16px, transparent 17px),
-        radial-gradient(circle at 72% 32%, #ffd166 0 7px, #c77c2e 8px 13px, transparent 14px),
-        radial-gradient(circle at 48% 84%, #1be6cf 0 5px, #087d95 6px 10px, transparent 11px),
-        radial-gradient(circle at 88% 66%, rgb(127 76 255 / 0.2) 0 28px, transparent 30px);
+        radial-gradient(circle at 18% 26%, rgb(199 137 255 / 0.54) 0 9px, rgb(111 57 182 / 0.34) 10px 16px, transparent 17px),
+        radial-gradient(circle at 72% 32%, rgb(255 209 102 / 0.5) 0 7px, rgb(199 124 46 / 0.32) 8px 13px, transparent 14px),
+        radial-gradient(circle at 48% 84%, rgb(27 230 207 / 0.48) 0 5px, rgb(8 125 149 / 0.28) 6px 10px, transparent 11px),
+        radial-gradient(circle at 88% 66%, rgb(127 76 255 / 0.1) 0 28px, transparent 30px);
       background-size: 540px 540px, 680px 680px, 460px 460px, 720px 720px;
       image-rendering: pixelated;
       animation: planets-orbit 46s linear infinite;
@@ -236,12 +295,12 @@
       position: absolute;
       width: 24px;
       height: 24px;
-      opacity: 0.68;
+      opacity: 0.36;
       background:
-        radial-gradient(circle, #ffd166 0 22%, #a66dff 23% 43%, transparent 44%),
-        linear-gradient(13deg, transparent 0 31%, rgb(90 255 218 / 0.78) 32% 41%, transparent 42% 100%);
+        radial-gradient(circle, rgb(255 209 102 / 0.58) 0 22%, rgb(166 109 255 / 0.42) 23% 43%, transparent 44%),
+        linear-gradient(13deg, transparent 0 31%, rgb(90 255 218 / 0.38) 32% 41%, transparent 42% 100%);
       image-rendering: pixelated;
-      filter: drop-shadow(0 0 8px rgb(116 207 255 / 0.5));
+      filter: drop-shadow(0 0 8px rgb(116 207 255 / 0.24));
       animation: saturn-spin 24s steps(28) infinite, saturn-float 37s linear infinite;
     }
 
@@ -357,68 +416,56 @@
       position: absolute;
       left: 0;
       top: 0;
-      width: 68px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       opacity: 0;
       image-rendering: pixelated;
       filter:
-        drop-shadow(0 0 7px rgb(84 255 114 / 0.86))
-        drop-shadow(0 0 18px rgb(84 255 114 / 0.42));
+        drop-shadow(0 0 8px rgb(84 255 114 / 0.95))
+        drop-shadow(0 0 20px rgb(84 255 114 / 0.58))
+        drop-shadow(0 0 34px rgb(213 255 98 / 0.22));
       will-change: transform, opacity;
       animation: ufo-bit-flicker 620ms steps(2) infinite;
     }
 
     .ufo::before {
       position: absolute;
-      left: 6px;
-      top: 18px;
-      width: 6px;
-      height: 6px;
+      left: 13px;
+      top: 1px;
+      width: 4px;
+      height: 4px;
       content: "";
       background: #54ff72;
       box-shadow:
-        6px -6px 0 #8dff9d,
-        12px -10px 0 #d5ff62,
-        18px -12px 0 #54ff72,
-        24px -12px 0 #54ff72,
-        30px -12px 0 #d5ff62,
-        36px -10px 0 #54ff72,
-        42px -6px 0 #8dff9d,
-        48px 0 0 #54ff72,
-        6px 0 0 #54ff72,
-        12px 0 0 #54ff72,
-        18px 0 0 #d5ff62,
-        24px 0 0 #54ff72,
-        30px 0 0 #54ff72,
-        36px 0 0 #d5ff62,
-        42px 0 0 #54ff72,
-        12px 6px 0 rgb(84 255 114 / 0.78),
-        18px 6px 0 rgb(213 255 98 / 0.9),
-        24px 6px 0 rgb(84 255 114 / 0.78),
-        30px 6px 0 rgb(84 255 114 / 0.78),
-        36px 6px 0 rgb(213 255 98 / 0.9),
-        42px 6px 0 rgb(84 255 114 / 0.78),
-        18px 12px 0 rgb(84 255 114 / 0.32),
-        30px 12px 0 rgb(84 255 114 / 0.32);
+        0 4px 0 #8dff9d,
+        0 8px 0 #d5ff62,
+        0 12px 0 #54ff72,
+        0 16px 0 #8dff9d,
+        0 20px 0 #54ff72,
+        -12px 12px 0 #54ff72,
+        -8px 12px 0 #8dff9d,
+        -4px 12px 0 #d5ff62,
+        4px 12px 0 #d5ff62,
+        8px 12px 0 #8dff9d,
+        12px 12px 0 #54ff72;
     }
 
     .ufo::after {
       position: absolute;
-      left: 20px;
-      top: 4px;
-      width: 6px;
-      height: 6px;
+      left: 9px;
+      top: 9px;
+      width: 4px;
+      height: 4px;
       content: "";
-      background: rgb(223 255 228 / 0.92);
+      background: rgb(213 255 98 / 0.82);
       box-shadow:
-        6px -4px 0 rgb(118 255 151 / 0.82),
-        12px -4px 0 rgb(223 255 228 / 0.92),
-        18px 0 0 rgb(118 255 151 / 0.82),
-        -6px 6px 0 rgb(84 255 114 / 0.68),
-        0 6px 0 rgb(175 255 185 / 0.72),
-        6px 6px 0 rgb(175 255 185 / 0.72),
-        12px 6px 0 rgb(175 255 185 / 0.72),
-        18px 6px 0 rgb(84 255 114 / 0.68);
+        4px -4px 0 rgb(175 255 185 / 0.66),
+        8px 0 0 rgb(213 255 98 / 0.82),
+        4px 4px 0 rgb(175 255 185 / 0.66),
+        4px 12px 0 rgb(175 255 185 / 0.44),
+        4px 16px 0 rgb(84 255 114 / 0.3),
+        -4px 8px 0 rgb(84 255 114 / 0.35),
+        12px 8px 0 rgb(84 255 114 / 0.35);
     }
 
     @keyframes ufo-bit-flicker {
@@ -609,6 +656,7 @@
       border-radius: 50%;
       clip-path: var(--pool-poly);
       cursor: none;
+      touch-action: none;
       background: #74d7ec;
       image-rendering: pixelated;
       box-shadow:
@@ -670,6 +718,9 @@
     let nextUfoAt = 14000 + Math.random() * 9000;
     let activeUfo = null;
     let nextPetalAt = 50000 + Math.random() * 12000;
+    let gemIndex = 0;
+    let lastTouchEnd = 0;
+    const gemKinds = ["emerald", "sapphire", "amethyst"];
 
     const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
     const distanceToCenter = (x, y) => Math.hypot(x - centerX, y - centerY);
@@ -1939,6 +1990,19 @@
     document.addEventListener("pointerleave", () => {
       gemCursor.style.opacity = "0";
     });
+
+    document.addEventListener("pointerdown", () => {
+      gemIndex = (gemIndex + 1) % gemKinds.length;
+      document.body.dataset.gem = gemKinds[gemIndex];
+    });
+
+    document.addEventListener("touchend", (event) => {
+      const now = Date.now();
+      if (now - lastTouchEnd < 360) {
+        event.preventDefault();
+      }
+      lastTouchEnd = now;
+    }, { passive: false });
 
     window.addEventListener("resize", resize);
     buildHathorSprite();
